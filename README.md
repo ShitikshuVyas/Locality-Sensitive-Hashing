@@ -6,7 +6,7 @@ The problem statement which is the motivation of this project is the difficulty 
 
 However, due to the vast number of TVs (1,624 in our dataset), comparing every pair of TVs would require 1,624 × 1,623 / 2 ≈ 1.3 million comparisons, and this number grows quadratically as the number of products goes up. We hence proceed with an LSH (Locality-Sensitive Hashing) algorithm, which allows us to make far fewer comparisons, while still being effective in identifying duplicates. Importantly, this is a scalable solution, and the same logic can be applied to a different number of products or different products altogether, for the problem of identifying duplicates.
 
-This is an individual assignment for the Text Mining and Recommender Systems course at Erasmus University Rotterdam, the Netherlands.
+This is an individual assignment for the Text Mining and Recommender Systems course at Erasmus University Rotterdam, The Netherlands.
 
 ## Data
 
@@ -36,34 +36,12 @@ It contains data on 1,624 TVs, sold by four different shops, namely Amazon, Best
 
 6. **Classification and transitivity.** A Random Forest classifies the candidate pairs as duplicates or not, using similarity features of the two listings (title similarity, matching model codes, brand, screen size and feature values). We also take into account transitivity: if A is a duplicate of B, and B is a duplicate of C, then A should also be a duplicate of C. Pairs are grouped from most to least likely, and a group never contains two listings from the same shop.
 
-7. **Evaluation.** We run 5 bootstraps, each using about 63% of the listings for training and the remaining ~37% as the test set. We report PQ (pair quality), PC (pair completeness), F1\*, the fraction of comparisons, and the final precision, recall and F1-score, for different configurations of bands × rows (25×8, 40×5, 50×4, 67×3, 100×2, 200×1).
+7. **Evaluation.** We run 5 bootstraps, each using about 63% of the listings for training and the remaining 37% as the test set. We report PQ (Pair Quality), PC (Pair Completeness), F1\*, the fraction of comparisons, and the final precision, recall and F1-score, for different configurations of bands × rows.
 
 ## Results
 
 For the configuration of 100 bands × 2 rows, only about 3% of all possible pairs are compared, while LSH still keeps about 91% of the true duplicates. The average F1-score across the 5 bootstrap samples is **0.7035**.
 
-## Repository structure
-
-| File                                                              | Contents                                                                                                                          |
-| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `Text_Mining_and_Recommender_Systems_Individual_Assignment.ipynb` | The full code: data loading, cleaning, token representations, MinHash, LSH, classification, transitivity and bootstrap evaluation |
-| `README.md`                                                       | This file                                                                                                                         |
-
-## How to run
-
-1. Install Python 3 and the required packages:
-	pip install numpy pandas matplotlib scikit-learn
-2. Download `TVs-all-merged.zip` from the link above (no need to unzip it).
-3. In the notebook, change `zip_path` to the location of the zip file on your computer.
-4. Run all cells from top to bottom. The full run takes about 5 minutes, most of it in the cell that tests different band/row settings.
-
-Settings that can be changed: the number of bands and rows, the common-word cutoff (`max_df`, default 0.10) and the number of bootstraps (`num_bootstraps`, default 5).
-
-## Notes
-
-- MinHash and LSH are implemented from scratch; scikit-learn is only used for the Random Forest.
-- Random Forest results can differ slightly between scikit-learn versions.
-
 ## Author
 
-Shitikshu, MSc Econometrics and Management Science, Erasmus University Rotterdam
+Shitikshu Vyas, MSc Econometrics and Management Science, Erasmus University Rotterdam
